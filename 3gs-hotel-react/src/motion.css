@@ -1,0 +1,40 @@
+/* ── Scroll animations (see src/components/Motion.jsx) ── */
+.motion .rv-card{opacity:0;transform:translateY(36px) scale(.98);transition:opacity .9s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--d,0) * 90ms)}
+.motion .rv-text{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--d,0) * 70ms + 80ms)}
+.motion .rv-card.in,.motion .rv-text.in{opacity:1;transform:none}
+/* headings rise word by word */
+.motion .rv-head .w{display:inline-block;opacity:0;transform:translateY(.55em) rotate(2deg);transition:opacity .7s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--w,0) * 55ms)}
+.motion .rv-head.in .w{opacity:1;transform:none}
+.motion .rv-head:not([data-split]){opacity:0;transform:translateY(20px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.motion .rv-head:not([data-split]).in{opacity:1;transform:none}
+
+/* cards feel alive: gentle float once revealed, lift on hover */
+@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.motion .rv-card.in:is(.teaser,.dn-tile,.tile,.space,.room,.xp,.why-card,.strip a){animation:floaty 7s ease-in-out infinite;animation-delay:calc(var(--d,0) * -1.3s + 1.2s)}
+:is(.teaser,.dn-tile,.tile,.space,.room,.xp,.why-card,.rv,.strip a){transition:box-shadow .4s var(--ease)}
+:is(.teaser,.dn-tile,.tile,.why-card,.strip a):hover{box-shadow:0 22px 50px -24px rgba(0,0,0,.45)}
+.motion :is(.teaser,.dn-tile,.tile,.why-card,.strip a):hover{animation-play-state:paused}
+
+/* auto-scrolling testimonials */
+.rv-marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);padding:6px 0 14px}
+.rv-track{display:flex;gap:16px;width:max-content;animation:marquee var(--dur,70s) linear infinite}
+.rv-marquee:hover .rv-track,.rv-marquee:focus-within .rv-track,.rv-marquee.paused .rv-track{animation-play-state:paused}
+.rv-track .rv{flex:0 0 clamp(280px,30vw,400px)}
+@keyframes marquee{to{transform:translateX(calc(-50% - 8px))}}
+.rv-ctl{display:flex;justify-content:flex-end;margin-top:8px}
+.rv-ctl button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:500}
+
+/* phone button in the nav */
+.nav-phone{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.42);text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap;transition:background .25s,border-color .25s}
+.nav-phone:hover{background:rgba(255,255,255,.12)}
+.nav.solid .nav-phone{border-color:var(--line)}
+.nav.solid .nav-phone:hover{background:var(--mist)}
+.nav-phone svg{width:18px;height:18px;flex:none}
+@media (max-width:1280px){.nav-phone .num-label{display:none}}
+@media (max-width:640px){.nav-phone{width:44px;padding:0;justify-content:center}.nav-phone .num{display:none}}
+
+@media (prefers-reduced-motion:reduce){
+  .rv-track{animation:none}
+  .rv-marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+  .rv-track [aria-hidden="true"]{display:none}
+}
